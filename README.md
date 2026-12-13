@@ -11,7 +11,7 @@
 
 A mini chat application being built to practice connecting a **Node.js/Express** backend to **MongoDB** using **Mongoose**, with server-side rendering through **EJS**.
 
-> **Status: Work in progress.** Viewing and creating chats is done. The remaining CRUD operations will be added next.
+> **Status: CRUD complete.** Chats can be created, viewed, edited, and deleted.
 
 ## Features
 
@@ -19,6 +19,10 @@ A mini chat application being built to practice connecting a **Node.js/Express**
 * **Index Route (`GET /chats`)**: Fetches all chats from the database with `Chat.find()` and displays the sender, message, and receiver (`index.ejs`).
 * **New Route (`GET /chats/new`)**: Shows a form to write a new chat (`new.ejs`), opened from the "New Chat" button.
 * **Create Route (`POST /chats`)**: Reads the form data from `req.body`, adds the `created_at` time, saves the chat to the database, and redirects to `/chats`.
+* **Edit Route (`GET /chats/:id/edit`)**: Finds a chat by its ID and shows it in a pre-filled form (`edit.ejs`).
+* **Update Route (`PUT /chats/:id`)**: Saves the edited message with `findByIdAndUpdate()` and redirects to `/chats`.
+* **Destroy Route (`DELETE /chats/:id`)**: Removes a chat with `findByIdAndDelete()` and redirects to `/chats`.
+* **Method Override**: Lets HTML forms send `PUT` and `DELETE` requests using the `method-override` package.
 * **Sample Data (`init.js`)**: Inserts a few initial chats into the database using `insertMany()`.
 
 ## Database Schema
@@ -41,6 +45,7 @@ mini_whatsapp/
 ├── public/
 │   └── style.css           # Stylesheet for the chat list
 ├── views/
+│   ├── edit.ejs            # Form for editing a chat
 │   ├── index.ejs           # Page showing all chats
 │   └── new.ejs             # Form for creating a new chat
 ├── index.js                # Express server, DB connection & routes
@@ -65,9 +70,7 @@ Building this project so far provided hands-on experience with:
 * Parsing form data with `express.urlencoded({ extended: true })`.
 * Saving a new document with `save()` and redirecting after the request.
 * Serving static files from the `public` directory.
+* Using route parameters (`req.params`) to target a specific document.
+* Sending `PUT` and `DELETE` requests from HTML forms with `method-override`.
+* Updating and deleting documents with Mongoose.
 * Debugging data insertion problems caused by typing mistakes.
-
-## Upcoming Topics
-
-* Edit & Update route
-* Delete (Destroy) route - I'll complete these tomorrow or the day after tomorrow
